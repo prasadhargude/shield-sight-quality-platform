@@ -79,7 +79,7 @@ export const api = {
   /** POST /api/inspection/start — returns the inspection the station will produce. */
   startInspection: (scenarioId: string): Promise<Inspection> => {
     const scenario =
-      mock.demoScenarios.find((s) => s.id === scenarioId) ?? mock.demoScenarios[0];
+      mock.demoScenarios.find((s) => s.id === scenarioId) ?? mock.demoScenarios[0]!;
     return delay(scenario.inspection, 60);
   },
 
@@ -103,10 +103,7 @@ export const api = {
     decision: "PASS" | "DEFECT" | "REINSPECT",
     reason?: string,
   ): Promise<{ ok: true; addedToDataset: boolean }> =>
-    delay({ ok: true as const, addedToDataset: decision === "DEFECT" }, 250, ) as Promise<{
-      ok: true;
-      addedToDataset: boolean;
-    }>,
+    delay({ ok: true as const, addedToDataset: decision === "DEFECT" }, 250),
 
   getSystemHealth: (): Promise<SystemHealth> => delay(mock.systemHealth),
 

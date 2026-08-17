@@ -159,7 +159,7 @@ function makeInspection(over: Partial<Inspection> & Pick<Inspection, "id">): Ins
     partNumber: "HS-001",
     batchId: "B-2026-0812",
     timestamp: "2026-08-17T09:41:22Z",
-    operator: OPERATORS[0],
+    operator: OPERATORS[0]!,
     result: "PASS",
     inspectionTime: 0.42,
     imageUrl: heatShieldA,
@@ -188,7 +188,7 @@ export const failScratch = makeInspection({
   result: "FAIL",
   confidence: 0.973,
   inspectionTime: 0.48,
-  operator: OPERATORS[1],
+  operator: OPERATORS[1]!,
   geometry: geoPass(5),
   anomaly: {
     score: 0.91,
@@ -223,7 +223,7 @@ export const failMissingHole = makeInspection({
   result: "FAIL",
   confidence: 0.988,
   inspectionTime: 0.44,
-  operator: OPERATORS[2],
+  operator: OPERATORS[2]!,
   geometry: {
     result: "FAIL",
     holeCount: 5,
@@ -254,7 +254,7 @@ export const reviewAnomaly = makeInspection({
   result: "REVIEW",
   confidence: 0.58,
   inspectionTime: 0.51,
-  operator: OPERATORS[3],
+  operator: OPERATORS[3]!,
   imageUrl: heatShieldB,
   partId: "HS-002",
   partNumber: "HS-002",
@@ -342,7 +342,7 @@ function generatedHistory(): Inspection[] {
     const result = seed < 74 ? "PASS" : seed < 92 ? "FAIL" : "REVIEW";
     const template =
       result === "PASS" ? passGood : result === "FAIL" ? failScratch : reviewAnomaly;
-    const part = parts[i % 2];
+    const part = parts[i % 2]!;
     const day = 17 - (i % 12);
     out.push({
       ...template,
@@ -351,8 +351,8 @@ function generatedHistory(): Inspection[] {
       partNumber: part.partNumber,
       imageUrl: part.referenceImage,
       batchId: `B-2026-08${String(4 + (i % 9)).padStart(2, "0")}`,
-      operator: OPERATORS[i % OPERATORS.length],
-      modelVersion: MODEL_VERSIONS[i % 3],
+      operator: OPERATORS[i % OPERATORS.length]!,
+      modelVersion: MODEL_VERSIONS[i % 3]!,
       result: result as Inspection["result"],
       confidence: 0.55 + ((seed * 7) % 45) / 100,
       inspectionTime: Number((0.38 + ((seed * 3) % 22) / 100).toFixed(2)),
@@ -362,8 +362,8 @@ function generatedHistory(): Inspection[] {
           ? []
           : [
               {
-                ...template.defects[0],
-                defectClass: defectPool[i % 5],
+                ...template.defects[0]!,
+                defectClass: defectPool[i % 5]!,
               },
             ],
     });
