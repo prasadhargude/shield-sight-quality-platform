@@ -12,7 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DatasetRouteImport } from './routes/dataset'
+import { Route as DefectsRouteImport } from './routes/defects'
 import { Route as LiveRouteImport } from './routes/live'
+import { Route as ModelsRouteImport } from './routes/models'
 import { Route as HistoryIndexRouteImport } from './routes/history.index'
 import { Route as HistoryIdRouteImport } from './routes/history.$id'
 import { Route as PartsIndexRouteImport } from './routes/parts.index'
@@ -33,9 +36,24 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DatasetRoute = DatasetRouteImport.update({
+  id: '/dataset',
+  path: '/dataset',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefectsRoute = DefectsRouteImport.update({
+  id: '/defects',
+  path: '/defects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LiveRoute = LiveRouteImport.update({
   id: '/live',
   path: '/live',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelsRoute = ModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryIndexRoute = HistoryIndexRouteImport.update({
@@ -63,7 +81,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/dashboard': typeof DashboardRoute
+  '/dataset': typeof DatasetRoute
+  '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
+  '/models': typeof ModelsRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history/': typeof HistoryIndexRoute
@@ -73,7 +94,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/dashboard': typeof DashboardRoute
+  '/dataset': typeof DatasetRoute
+  '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
+  '/models': typeof ModelsRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history': typeof HistoryIndexRoute
@@ -84,7 +108,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
   '/dashboard': typeof DashboardRoute
+  '/dataset': typeof DatasetRoute
+  '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
+  '/models': typeof ModelsRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history/': typeof HistoryIndexRoute
@@ -96,7 +123,10 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/dashboard'
+    | '/dataset'
+    | '/defects'
     | '/live'
+    | '/models'
     | '/history/$id'
     | '/parts/$partId'
     | '/history/'
@@ -106,7 +136,10 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/dashboard'
+    | '/dataset'
+    | '/defects'
     | '/live'
+    | '/models'
     | '/history/$id'
     | '/parts/$partId'
     | '/history'
@@ -116,7 +149,10 @@ export interface FileRouteTypes {
     | '/'
     | '/analytics'
     | '/dashboard'
+    | '/dataset'
+    | '/defects'
     | '/live'
+    | '/models'
     | '/history/$id'
     | '/parts/$partId'
     | '/history/'
@@ -127,7 +163,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalyticsRoute: typeof AnalyticsRoute
   DashboardRoute: typeof DashboardRoute
+  DatasetRoute: typeof DatasetRoute
+  DefectsRoute: typeof DefectsRoute
   LiveRoute: typeof LiveRoute
+  ModelsRoute: typeof ModelsRoute
   HistoryIdRoute: typeof HistoryIdRoute
   PartsPartIdRoute: typeof PartsPartIdRoute
   HistoryIndexRoute: typeof HistoryIndexRoute
@@ -157,11 +196,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dataset': {
+      id: '/dataset'
+      path: '/dataset'
+      fullPath: '/dataset'
+      preLoaderRoute: typeof DatasetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defects': {
+      id: '/defects'
+      path: '/defects'
+      fullPath: '/defects'
+      preLoaderRoute: typeof DefectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/live': {
       id: '/live'
       path: '/live'
       fullPath: '/live'
       preLoaderRoute: typeof LiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/models': {
+      id: '/models'
+      path: '/models'
+      fullPath: '/models'
+      preLoaderRoute: typeof ModelsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history/': {
@@ -199,7 +259,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
   DashboardRoute: DashboardRoute,
+  DatasetRoute: DatasetRoute,
+  DefectsRoute: DefectsRoute,
   LiveRoute: LiveRoute,
+  ModelsRoute: ModelsRoute,
   HistoryIdRoute: HistoryIdRoute,
   PartsPartIdRoute: PartsPartIdRoute,
   HistoryIndexRoute: HistoryIndexRoute,
