@@ -16,6 +16,9 @@ import { Route as DatasetRouteImport } from './routes/dataset'
 import { Route as DefectsRouteImport } from './routes/defects'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as ModelsRouteImport } from './routes/models'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as SystemHealthRouteImport } from './routes/system-health'
 import { Route as HistoryIndexRouteImport } from './routes/history.index'
 import { Route as HistoryIdRouteImport } from './routes/history.$id'
 import { Route as PartsIndexRouteImport } from './routes/parts.index'
@@ -56,6 +59,21 @@ const ModelsRoute = ModelsRouteImport.update({
   path: '/models',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemHealthRoute = SystemHealthRouteImport.update({
+  id: '/system-health',
+  path: '/system-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HistoryIndexRoute = HistoryIndexRouteImport.update({
   id: '/history/',
   path: '/history/',
@@ -85,6 +103,9 @@ export interface FileRoutesByFullPath {
   '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
   '/models': typeof ModelsRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system-health': typeof SystemHealthRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history/': typeof HistoryIndexRoute
@@ -98,6 +119,9 @@ export interface FileRoutesByTo {
   '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
   '/models': typeof ModelsRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system-health': typeof SystemHealthRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history': typeof HistoryIndexRoute
@@ -112,6 +136,9 @@ export interface FileRoutesById {
   '/defects': typeof DefectsRoute
   '/live': typeof LiveRoute
   '/models': typeof ModelsRoute
+  '/reports': typeof ReportsRoute
+  '/review': typeof ReviewRoute
+  '/system-health': typeof SystemHealthRoute
   '/history/$id': typeof HistoryIdRoute
   '/parts/$partId': typeof PartsPartIdRoute
   '/history/': typeof HistoryIndexRoute
@@ -127,6 +154,9 @@ export interface FileRouteTypes {
     | '/defects'
     | '/live'
     | '/models'
+    | '/reports'
+    | '/review'
+    | '/system-health'
     | '/history/$id'
     | '/parts/$partId'
     | '/history/'
@@ -140,6 +170,9 @@ export interface FileRouteTypes {
     | '/defects'
     | '/live'
     | '/models'
+    | '/reports'
+    | '/review'
+    | '/system-health'
     | '/history/$id'
     | '/parts/$partId'
     | '/history'
@@ -153,6 +186,9 @@ export interface FileRouteTypes {
     | '/defects'
     | '/live'
     | '/models'
+    | '/reports'
+    | '/review'
+    | '/system-health'
     | '/history/$id'
     | '/parts/$partId'
     | '/history/'
@@ -167,6 +203,9 @@ export interface RootRouteChildren {
   DefectsRoute: typeof DefectsRoute
   LiveRoute: typeof LiveRoute
   ModelsRoute: typeof ModelsRoute
+  ReportsRoute: typeof ReportsRoute
+  ReviewRoute: typeof ReviewRoute
+  SystemHealthRoute: typeof SystemHealthRoute
   HistoryIdRoute: typeof HistoryIdRoute
   PartsPartIdRoute: typeof PartsPartIdRoute
   HistoryIndexRoute: typeof HistoryIndexRoute
@@ -224,6 +263,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ModelsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system-health': {
+      id: '/system-health'
+      path: '/system-health'
+      fullPath: '/system-health'
+      preLoaderRoute: typeof SystemHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/history/': {
       id: '/history/'
       path: '/history'
@@ -263,6 +323,9 @@ const rootRouteChildren: RootRouteChildren = {
   DefectsRoute: DefectsRoute,
   LiveRoute: LiveRoute,
   ModelsRoute: ModelsRoute,
+  ReportsRoute: ReportsRoute,
+  ReviewRoute: ReviewRoute,
+  SystemHealthRoute: SystemHealthRoute,
   HistoryIdRoute: HistoryIdRoute,
   PartsPartIdRoute: PartsPartIdRoute,
   HistoryIndexRoute: HistoryIndexRoute,
